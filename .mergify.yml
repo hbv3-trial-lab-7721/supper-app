@@ -1,0 +1,13 @@
+merge_queue:
+  skip_intermediate_results: true
+queue_rules:
+  - name: default
+    batch_size: 3
+    batch_max_wait_time: 60 seconds
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
+      - "#approved-reviews-by >= 1"
+merge_protections_settings:
+  auto_merge_conditions: true

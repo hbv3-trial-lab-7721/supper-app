@@ -1,0 +1,10 @@
+name: ci
+on:
+  pull_request:
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 45; test ! -f broken.txt
